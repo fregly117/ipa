@@ -1,4 +1,5 @@
 name: AutoDrive iOS IPA
+# Obsolete legacy workflow removed; this is the single supported IPA build.
 
 on:
   workflow_dispatch:
