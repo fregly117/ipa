@@ -190,7 +190,7 @@ struct AutoDriveRoot: View {
                 HStack(spacing: 9) {
                     statusPill(icon: "car.fill", title: "2014 POLO", value: "1.2 TSI")
                     statusPill(icon: "sun.max.fill", title: "TAVAN", value: "SUNROOF")
-                    statusPill(icon: "antenna.radiowaves.left.and.right", title: "BAĞLANTI", value: "AKTİF")
+                    statusPill(icon: "antenna.radiowaves.left.and.right", title: "PLAKA", value: "34 LL 1841")
                 }
                 heroVehicle
                 HStack(spacing: 10) {
@@ -243,7 +243,7 @@ struct AutoDriveRoot: View {
                     Text("2014  ·  POLO 1.2 TSI").font(.system(size: 8, weight: .bold)).tracking(2)
                         .foregroundStyle(.cyan)
                     Text("Volkswagen Polo").font(.system(size: 24, weight: .semibold, design: .rounded))
-                    Text("1.2 TSI  ·  Beyaz  ·  Panoramik sunroof")
+                    Text("1.2 TSI  ·  Beyaz  ·  Panoramik sunroof  ·  34 LL 1841")
                         .font(.system(size: 9, weight: .medium)).foregroundStyle(.white.opacity(0.5))
                 }
                 Spacer()
@@ -542,10 +542,20 @@ struct PoloIllustration: View {
                     .frame(width: w*0.045, height: h*0.035).rotationEffect(.degrees(-12))
                     .shadow(color: .red.opacity(0.8), radius: 5)
                     .position(x: w*0.13, y: h*0.62)
-                // Front grille and VW badge.
+                // Front grille and Turkish license plate.
                 Capsule().fill(Color(red: 0.045, green: 0.055, blue: 0.07))
                     .frame(width: w*0.12, height: h*0.055)
                     .position(x: w*0.91, y: h*0.68)
+                RoundedRectangle(cornerRadius: 2).fill(.white)
+                    .frame(width: w*0.105, height: h*0.055)
+                    .overlay(HStack(spacing: 1) {
+                        Text("TR").font(.system(size: h*0.022, weight: .black))
+                            .foregroundStyle(.white).padding(.horizontal, 2).background(Color.blue)
+                        Text("34 LL 1841").font(.system(size: h*0.026, weight: .black, design: .rounded))
+                            .foregroundStyle(.black).minimumScaleFactor(0.65).lineLimit(1)
+                    }.padding(.horizontal, 1))
+                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(.black.opacity(0.45), lineWidth: 0.6))
+                    .position(x: w*0.865, y: h*0.705)
                 Circle().fill(Color.white).frame(width: h*0.09, height: h*0.09)
                     .overlay(Circle().stroke(.gray, lineWidth: 1))
                     .overlay(Text("VW").font(.system(size: h*0.045, weight: .bold, design: .rounded)).foregroundStyle(.black))
