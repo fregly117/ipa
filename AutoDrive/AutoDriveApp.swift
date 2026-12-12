@@ -212,7 +212,7 @@ struct AutoDriveRoot: View {
                 }
                 HStack(spacing: 7) {
                     Image(systemName: "info.circle")
-                    Text("Bağlı araç telemetrisi yok · Hız ve araç verileri gerçek zamanlı değildir.")
+                    Text("Araç bağlantısı olmadan hız, yakıt ve menzil değerleri gösterilmez.")
                 }
                 .font(.system(size: 9)).foregroundStyle(.white.opacity(0.35))
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
@@ -248,14 +248,14 @@ struct AutoDriveRoot: View {
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 3) {
-                    Text("P").font(.system(size: 27, weight: .light, design: .rounded))
-                    Text("PARK").font(.system(size: 8, weight: .bold)).tracking(1.5)
+                    Text("P").font(.system(size: 31, weight: .light, design: .rounded))
+                    Text("VİTES").font(.system(size: 8, weight: .bold)).tracking(1.5)
                         .foregroundStyle(.white.opacity(0.4))
                 }
             }
             PoloIllustration()
-                .frame(height: 168)
-                .padding(.top, 3)
+                .frame(height: 218)
+                .padding(.top, 8)
             HStack(spacing: 0) {
                 vehicleDetail("1.2 TSI", "BENZİN")
                 Spacer()
@@ -265,17 +265,17 @@ struct AutoDriveRoot: View {
             }
             .padding(.top, 8)
         }
-        .padding(16)
+        .padding(19)
         .background {
             ZStack {
-                RoundedRectangle(cornerRadius: 22).fill(
+                RoundedRectangle(cornerRadius: 26).fill(
                     LinearGradient(colors: [Color(red: 0.10, green: 0.16, blue: 0.23), Color(red: 0.045, green: 0.065, blue: 0.095)],
                                    startPoint: .topLeading, endPoint: .bottomTrailing))
                 RadialGradient(colors: [.cyan.opacity(0.15), .clear], center: .init(x: 0.78, y: 0.65), startRadius: 2, endRadius: 230)
-                    .clipShape(RoundedRectangle(cornerRadius: 22))
+                    .clipShape(RoundedRectangle(cornerRadius: 26))
             }
         }
-        .overlay(RoundedRectangle(cornerRadius: 22).stroke(.white.opacity(0.10), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 26).stroke(.white.opacity(0.12), lineWidth: 1))
     }
 
     private func vehicleDetail(_ value: String, _ label: String) -> some View {
@@ -382,7 +382,7 @@ struct AutoDriveRoot: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("ARAÇ VE SİSTEM").font(.system(size: 10, weight: .bold)).tracking(2)
                     .foregroundStyle(.cyan).padding(.bottom, 5)
-                settingRow("Araç profili", "Volkswagen Polo · 2014", "car.side.fill")
+                settingRow("Araç profili", "Volkswagen Polo 1.2 TSI · 2014", "car.side.fill")
                 settingRow("Gövde rengi", "Beyaz", "paintpalette.fill")
                 settingRow("Cam tavan", "Sunroof", "sun.max.fill")
                 settingRow("Mikrofon", "iPhone mikrofonu", "mic.fill")
@@ -393,7 +393,7 @@ struct AutoDriveRoot: View {
                         .foregroundStyle(.black).frame(maxWidth: .infinity).padding(15)
                         .background(.cyan, in: RoundedRectangle(cornerRadius: 13))
                 }.buttonStyle(.plain).padding(.top, 5)
-                Text("AutoDrive bağımsız bir iPhone kokpitidir. Araç CAN/OBD bağlantısı olmadığı için hız, yakıt ve klima verilerini canlı okuyamaz.")
+                Text("AutoDrive bağımsız bir iPhone kokpitidir. CAN/OBD bağlantısı kurulana kadar hız, yakıt ve klima verileri gösterilmez.")
                     .font(.system(size: 10)).foregroundStyle(.white.opacity(0.4)).padding(.top, 8)
             }.padding(16)
         }
@@ -414,7 +414,7 @@ struct AutoDriveRoot: View {
 
     private var bottomDock: some View {
         HStack(spacing: 0) {
-            dockButton("square.grid.2x2.fill", "ARAÇ", 0)
+            dockButton("car.side.fill", "ARAÇ", 0)
             dockButton("map.fill", "HARİTA", 1)
             dockButton("waveform", "ASİSTAN", 2)
             dockButton("gearshape.fill", "AYARLAR", 3)
