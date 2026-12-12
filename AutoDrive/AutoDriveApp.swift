@@ -188,7 +188,7 @@ struct AutoDriveRoot: View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 13) {
                 HStack(spacing: 9) {
-                    statusPill(icon: "car.fill", title: "2014 POLO", value: "1.4 TSI")
+                    statusPill(icon: "car.fill", title: "2014 POLO", value: "1.2 TSI")
                     statusPill(icon: "sun.max.fill", title: "TAVAN", value: "SUNROOF")
                     statusPill(icon: "antenna.radiowaves.left.and.right", title: "BAĞLANTI", value: "AKTİF")
                 }
@@ -212,7 +212,7 @@ struct AutoDriveRoot: View {
                 }
                 HStack(spacing: 7) {
                     Image(systemName: "info.circle")
-                    Text("Hız ve araç verileri gösterge panelinden okunmaz; bu ekranda canlı telemetri taklidi yapılmaz.")
+                    Text("Bağlı araç telemetrisi yok · Hız ve araç verileri gerçek zamanlı değildir.")
                 }
                 .font(.system(size: 9)).foregroundStyle(.white.opacity(0.35))
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
@@ -240,16 +240,16 @@ struct AutoDriveRoot: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 VStack(alignment: .leading, spacing: 5) {
-                    Text("SÜRÜŞ KOKPİTİ").font(.system(size: 8, weight: .bold)).tracking(2)
+                    Text("2014  ·  POLO 1.2 TSI").font(.system(size: 8, weight: .bold)).tracking(2)
                         .foregroundStyle(.cyan)
-                    Text("Volkswagen Polo").font(.system(size: 22, weight: .semibold, design: .rounded))
-                    Text("2014  ·  Beyaz  ·  Panoramik sunroof")
+                    Text("Volkswagen Polo").font(.system(size: 24, weight: .semibold, design: .rounded))
+                    Text("1.2 TSI  ·  Beyaz  ·  Panoramik sunroof")
                         .font(.system(size: 9, weight: .medium)).foregroundStyle(.white.opacity(0.5))
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 3) {
-                    Text("00").font(.system(size: 27, weight: .light, design: .rounded))
-                    Text("KM/H").font(.system(size: 8, weight: .bold)).tracking(1.5)
+                    Text("P").font(.system(size: 27, weight: .light, design: .rounded))
+                    Text("PARK").font(.system(size: 8, weight: .bold)).tracking(1.5)
                         .foregroundStyle(.white.opacity(0.4))
                 }
             }
@@ -257,11 +257,11 @@ struct AutoDriveRoot: View {
                 .frame(height: 168)
                 .padding(.top, 3)
             HStack(spacing: 0) {
-                vehicleDetail("P", "PARK")
+                vehicleDetail("1.2 TSI", "BENZİN")
                 Spacer()
-                vehicleDetail("18°", "DIŞ SICAKLIK")
+                vehicleDetail("—", "DIŞ SICAKLIK")
                 Spacer()
-                vehicleDetail("SUN", "CAM TAVAN")
+                vehicleDetail("SUNROOF", "PANORAMİK TAVAN")
             }
             .padding(.top, 8)
         }
@@ -393,7 +393,7 @@ struct AutoDriveRoot: View {
                         .foregroundStyle(.black).frame(maxWidth: .infinity).padding(15)
                         .background(.cyan, in: RoundedRectangle(cornerRadius: 13))
                 }.buttonStyle(.plain).padding(.top, 5)
-                Text("Not: Uygulama bağımsız bir iPhone kokpitidir; aracın CAN verilerine bağlı olmadığı için hız, yakıt ve klima değerlerini gerçek zamanlı okuyamaz.")
+                Text("AutoDrive bağımsız bir iPhone kokpitidir. Araç CAN/OBD bağlantısı olmadığı için hız, yakıt ve klima verilerini canlı okuyamaz.")
                     .font(.system(size: 10)).foregroundStyle(.white.opacity(0.4)).padding(.top, 8)
             }.padding(16)
         }
@@ -553,6 +553,6 @@ struct PoloIllustration: View {
             }
             .frame(width: w, height: h)
         }
-        .accessibilityLabel("Panoramik sunrooflu beyaz 2014 Volkswagen Polo çizimi")
+        .accessibilityLabel("Beyaz 2014 Volkswagen Polo 1.2 TSI, panoramik sunroof")
     }
 }
